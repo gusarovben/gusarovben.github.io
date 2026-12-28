@@ -4,7 +4,6 @@ idsendbutton.addEventListener('click', async () => {
     sendbutton.disabled = true;
     statusDiv.style.color = 'white';
     statusDiv.textContent = "Проверяю всё...";
-    const number = mynumber.value;
 
     try {
         // Проверка: сообщение не пустое
@@ -39,6 +38,7 @@ idsendbutton.addEventListener('click', async () => {
         }*/
 
         // Текущий месяц
+        const number = mynumber.value;
         const now = new Date();
         const monthName = months[now.getMonth()];
         const year = now.getFullYear();
