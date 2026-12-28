@@ -1,6 +1,6 @@
 // Главный обработчик отправки
-statusDiv.textContent = 'Ожидание...';
-sendbutton.addEventListener('click', async () => {
+//statusDiv.textContent = 'Ожидание...';
+idsendbutton.addEventListener('click', async () => {
     sendbutton.disabled = true;
     statusDiv.style.color = 'white';
     statusDiv.textContent = "Проверяю всё...";
