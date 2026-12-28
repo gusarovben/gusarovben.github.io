@@ -4,13 +4,10 @@ idsendbutton.addEventListener('click', async () => {
     sendbutton.disabled = true;
     statusDiv.style.color = 'white';
     statusDiv.textContent = "Проверяю всё...";
-    statusDiv.textContent = "3";
 
     try {
         // Проверка: сообщение не пустое
-        statusDiv.textContent = "2";
         const newPost = mypost.value;
-        statusDiv.textContent = "1";
         if (newPost.trim() === '') {
             statusDiv.style.color = 'red';
             statusDiv.textContent = 'Нельзя отправить пустое сообщение.';
@@ -19,7 +16,7 @@ idsendbutton.addEventListener('click', async () => {
         }
 
         // Проверка: формат телефона
-        /*const number = mynumber.value;
+        const number = mynumber.value;
         const checkphone = number.trim();
         const phoneMask = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/;
         if (!phoneMask.test(checkphone)) {
@@ -30,7 +27,7 @@ idsendbutton.addEventListener('click', async () => {
         }
 
         // Проверка: телефон зарегистрирован
-        const checkNumderResponse = await fetch(checkNumderUrl);
+        /*const checkNumderResponse = await fetch(checkNumderUrl);
         const numberkeys = await checkNumderResponse.json();
         const checknumber = number.trim().toLowerCase();
         if (numberkeys === null || !(checknumber in numberkeys)) {
