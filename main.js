@@ -38,7 +38,7 @@ idsendbutton.addEventListener('click', async () => {
         }*/
 
         // Текущий месяц
-        const number = mynumber.value;
+        //const number = mynumber.value;
         const now = new Date();
         const monthName = months[now.getMonth()];
         const year = now.getFullYear();
