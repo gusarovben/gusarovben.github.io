@@ -17,7 +17,7 @@ idsendbutton.addEventListener('click', async () => {
 
         // Проверка: формат телефона
         const number = phoneInput.value;
-        const checkphone = number.trim();
+        /*const checkphone = number.trim();
         const phoneMask = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/;
         if (!phoneMask.test(checkphone)) {
             statusDiv.style.color = 'red';
@@ -27,7 +27,7 @@ idsendbutton.addEventListener('click', async () => {
         }
 
         // Проверка: телефон зарегистрирован
-        /*const checkNumderResponse = await fetch(checkNumderUrl);
+        const checkNumderResponse = await fetch(checkNumderUrl);
         const numberkeys = await checkNumderResponse.json();
         const checknumber = number.trim().toLowerCase();
         if (numberkeys === null || !(checknumber in numberkeys)) {
