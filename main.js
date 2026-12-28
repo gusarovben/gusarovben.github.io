@@ -4,6 +4,7 @@ idsendbutton.addEventListener('click', async () => {
     sendbutton.disabled = true;
     statusDiv.style.color = 'white';
     statusDiv.textContent = "Проверяю всё...";
+    const number = mynumber.value;
 
     try {
         // Проверка: сообщение не пустое
@@ -16,7 +17,7 @@ idsendbutton.addEventListener('click', async () => {
         }
 
         // Проверка: формат телефона
-        const number = mynumber.value;
+        /*const number = mynumber.value;
         const checkphone = number.trim();
         const phoneMask = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/;
         if (!phoneMask.test(checkphone)) {
@@ -35,7 +36,7 @@ idsendbutton.addEventListener('click', async () => {
             statusDiv.textContent = 'Пользователь с таким номером не зарегистрирован.';
             sendbutton.disabled = false;
             return;
-        }
+        }*/
 
         // Текущий месяц
         const now = new Date();
