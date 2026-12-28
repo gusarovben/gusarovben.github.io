@@ -4,10 +4,13 @@ idsendbutton.addEventListener('click', async () => {
     sendbutton.disabled = true;
     statusDiv.style.color = 'white';
     statusDiv.textContent = "Проверяю всё...";
+    statusDiv.textContent = "3";
 
     try {
         // Проверка: сообщение не пустое
+        statusDiv.textContent = "2";
         const newPost = mypost.value;
+        statusDiv.textContent = "1";
         if (newPost.trim() === '') {
             statusDiv.style.color = 'red';
             statusDiv.textContent = 'Нельзя отправить пустое сообщение.';
