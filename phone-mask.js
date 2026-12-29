@@ -1,6 +1,6 @@
 // Маска ввода телефона: +7 (XXX) XXX-XX-XX
 const mynumber = document.getElementById('idnumber');
-
+//что?
 mynumber.addEventListener('input', (e) => {
     let value = mynumber.value.replace(/\D/g, '');
     if (value.length > 0 && value[0] !== '7') {
