@@ -120,7 +120,7 @@ idsendbutton.addEventListener('click', async () => {
         }
     } catch (error) {
         statusDiv.style.color = 'red';
-        //statusDiv.textContent = 'Ошибка связи с сервером.';
+        statusDiv.textContent = 'Ошибка связи с сервером.';
         console.error(error);
     }
 
