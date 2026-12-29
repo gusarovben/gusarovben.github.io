@@ -3,6 +3,7 @@ const dbUrl = "https://ne-dolgiy-yaschik-default-rtdb.europe-west1.firebasedatab
 const checkNumderUrl = dbUrl + '.json?shallow=true';
 
 // DOM-элементы
+const number = document.getElementById('phoneInput');
 const sendbutton = document.getElementById('idsendbutton');
 const statusDiv = document.getElementById('idstatus');
 const mypost = document.getElementById('idpost');
