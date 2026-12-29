@@ -50,7 +50,7 @@ function isAuthorized() {
     const phone = localStorage.getItem(AUTH_PHONE_KEY);
     const time  = localStorage.getItem(AUTH_TIME_KEY);
     if (!phone || !time) return false;
-    if (Date.now() - parseInt(time, 10) > 60000) { //86400000
+    if (Date.now() - parseInt(time, 10) > 10000) { //86400000
         clearPhone();
         return false;
     }
