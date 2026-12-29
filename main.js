@@ -14,7 +14,6 @@ idsendbutton.addEventListener('click', async () => {
             sendbutton.disabled = false;
             return;
         }
-
         // Проверка: формат телефона
         const number = mynumber.value;
         /*const checkphone = number.trim();
