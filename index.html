@@ -9,24 +9,20 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Скрипты подключаем ДО проверки авторизации, чтобы PhoneAuth был доступен -->
+    <script src="phone-mask.js"></script>
     <script>
-        // Проверка авторизации
-        const authPhone = localStorage.getItem('auth_phone');
-        const authTime = localStorage.getItem('auth_time');
-        const now = Date.now();
-        
-        // Если нет авторизации или прошло больше 24 часов — на вход
-        if (!authPhone || !authTime || (now - parseInt(authTime)) > 86400000) {
-            localStorage.removeItem('auth_phone');
-            localStorage.removeItem('auth_time');
+        // Проверка авторизации через единый модуль
+        if (!window.PhoneAuth.isAuthorized()) {
             window.location.href = 'login.html';
         }
     </script>
+
     <div class="first-box">
         <text>Здравствуйте! Напишите в окне письмо, потом отправьте его.</text>
         <textarea id="idpost" placeholder="Что вас беспокоит?" class="my-post"></textarea>
-        <div class="element"><input id="idnumber" type="tel" placeholder="+7 (XXX) XXX-XX-XX" maxlength="18" class="my-number"></div>
-        <button id="idsendbutton" class="send-button">Отправить письмо</button>
+        <!-- Поле ввода номера убрано: номер берётся из авторизации -->
+        <button id="idsendbutton" class="send-button">Передать привет</button>
         <div id="idstatus" class="element"></div>
     </div>
 
@@ -40,13 +36,13 @@
             </div>
         </div>
     </div>
-    //работает?
+
     <!-- Скрипты (порядок важен!) -->
     <script src="firebase-config.js"></script>
-    <script src="phone-mask.js"></script>
     <script src="modal.js"></script>
     <script src="main.js"></script>
-    <button onclick="localStorage.clear(); window.location.href='login.html';" 
+
+    <button onclick="PhoneAuth.clearPhone(); window.location.href='login.html';"
         style="position: fixed; bottom: 10px; right: 10px; background: red; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">
         Выйти
     </button>
