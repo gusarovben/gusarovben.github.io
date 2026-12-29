@@ -16,7 +16,6 @@ idsendbutton.addEventListener('click', async () => {
         }
 
         // Проверка: формат телефона
-        statusDiv.textContent = "1";
         const number = phoneInput.value;
         /*const checkphone = number.trim();
         const phoneMask = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/;
@@ -40,7 +39,6 @@ idsendbutton.addEventListener('click', async () => {
 
         // Текущий месяц
         //const number = mynumber.value;
-        statusDiv.textContent = "2";
         const now = new Date();
         const monthName = months[now.getMonth()];
         const year = now.getFullYear();
@@ -51,7 +49,7 @@ idsendbutton.addEventListener('click', async () => {
         const checkDateResponse = await fetch(checkDateUrl);
         const datekeys = await checkDateResponse.json();
         const checkdate = datePrefix.trim().toLowerCase();
-        statusDiv.textContent = "3";
+        
         if (!(checkdate in datekeys)) {
             statusDiv.textContent = "Добавляю новый месяц...";
             const dateUrl = dbUrl + '/' + encodeURIComponent(number) + '/' + encodeURIComponent(datePrefix) + '.json';
@@ -61,7 +59,7 @@ idsendbutton.addEventListener('click', async () => {
                 headers: { 'Content-Type': 'application/json' }
             });
         }
-        statusDiv.textContent = "4";
+        
         // Поиск свободного слота (count1, count2, ..., count100)
         let i = 1;
         let countcount = 0;
@@ -77,7 +75,7 @@ idsendbutton.addEventListener('click', async () => {
             }
             i++;
         }
-        statusDiv.textContent = "5";
+        
         const countPrefix = 'count' + countcount;
 
         // Лимит исчерпан
@@ -93,7 +91,7 @@ idsendbutton.addEventListener('click', async () => {
             });
             return;
         }
-        statusDiv.textContent = "6";
+        
         // Подтверждение
         const confirmed = await showConfirm();
         if (!confirmed) {
@@ -114,7 +112,7 @@ idsendbutton.addEventListener('click', async () => {
             }),
             headers: { 'Content-Type': 'application/json' }
         });
-        statusDiv.textContent = "7";
+        
         if (putResponse.ok) {
             statusDiv.style.color = 'green';
             statusDiv.textContent = 'Сообщение успешно отправлено! Вы можете отправить ещё ' + (maxcount - countcount) + '.';
