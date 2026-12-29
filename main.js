@@ -11,7 +11,7 @@ idsendbutton.addEventListener('click', async () => {
         const number = window.PhoneAuth.getPhone();
         if (!number || !window.PhoneAuth.isValidPhone(number)) {
             statusDiv.style.color = 'red';
-            statusDiv.textContent = 'Вы не авторизованы. Войдите заново.';
+            statusDiv.textContent = 'Вы не авторизованы. Скопируйте ваше сообщение, перезагрузите страницу и войдите заново.';
             sendbutton.disabled = false;
             return;
         }
