@@ -15,7 +15,7 @@ idsendbutton.addEventListener('click', async () => {
             return;
         }
         // Проверка: формат телефона
-        const number = document.getElementById('phoneInput'); //mynumber.value;
+        //const number = document.getElementById('phoneInput'); //mynumber.value;
         /*const checkphone = number.trim();
         const phoneMask = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/;
         if (!phoneMask.test(checkphone)) {
