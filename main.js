@@ -26,7 +26,7 @@ idsendbutton.addEventListener('click', async () => {
         }
 
         // Проверка: телефон зарегистрирован
-        const checkNumderResponse = await fetch(checkNumderUrl);
+        /*const checkNumderResponse = await fetch(checkNumderUrl);
         const numberkeys = await checkNumderResponse.json();
         const checknumber = number.trim().toLowerCase();
         if (!numberkeys || !(checknumber in numberkeys)) {
@@ -34,7 +34,7 @@ idsendbutton.addEventListener('click', async () => {
             statusDiv.textContent = 'Пользователь с таким номером не зарегистрирован.';
             sendbutton.disabled = false;
             return;
-        }
+        }*/
 
         // Текущий месяц
         const now = new Date();
