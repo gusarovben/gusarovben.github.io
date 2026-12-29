@@ -1,11 +1,21 @@
 // Главный обработчик отправки
-//statusDiv.textContent = 'Ожидание...';
+// Номер телефона берётся из PhoneAuth.getPhone() — единый источник
+
 idsendbutton.addEventListener('click', async () => {
     sendbutton.disabled = true;
     statusDiv.style.color = 'white';
     statusDiv.textContent = "Проверяю всё...";
 
     try {
+        // --- Номер телефона из авторизации ---
+        const number = window.PhoneAuth.getPhone();
+        if (!number || !window.PhoneAuth.isValidPhone(number)) {
+            statusDiv.style.color = 'red';
+            statusDiv.textContent = 'Вы не авторизованы. Войдите заново.';
+            sendbutton.disabled = false;
+            return;
+        }
+
         // Проверка: сообщение не пустое
         const newPost = mypost.value;
         if (newPost.trim() === '') {
@@ -14,30 +24,19 @@ idsendbutton.addEventListener('click', async () => {
             sendbutton.disabled = false;
             return;
         }
-        // Проверка: формат телефона
-        //const number = document.getElementById('phoneInput'); //mynumber.value;
-        /*const checkphone = number.trim();
-        const phoneMask = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/;
-        if (!phoneMask.test(checkphone)) {
-            statusDiv.style.color = 'red';
-            statusDiv.textContent = 'Введите 10 цифр.';
-            sendbutton.disabled = false;
-            return;
-        }
 
         // Проверка: телефон зарегистрирован
         const checkNumderResponse = await fetch(checkNumderUrl);
         const numberkeys = await checkNumderResponse.json();
         const checknumber = number.trim().toLowerCase();
-        if (numberkeys === null || !(checknumber in numberkeys)) {
+        if (!numberkeys || !(checknumber in numberkeys)) {
             statusDiv.style.color = 'red';
             statusDiv.textContent = 'Пользователь с таким номером не зарегистрирован.';
             sendbutton.disabled = false;
             return;
-        }*/
+        }
 
         // Текущий месяц
-        //const number = mynumber.value;
         const now = new Date();
         const monthName = months[now.getMonth()];
         const year = now.getFullYear();
@@ -48,17 +47,16 @@ idsendbutton.addEventListener('click', async () => {
         const checkDateResponse = await fetch(checkDateUrl);
         const datekeys = await checkDateResponse.json();
         const checkdate = datePrefix.trim().toLowerCase();
-        
-        if (!(checkdate in datekeys)) {
+        if (!datekeys || !(checkdate in datekeys)) {
             statusDiv.textContent = "Добавляю новый месяц...";
             const dateUrl = dbUrl + '/' + encodeURIComponent(number) + '/' + encodeURIComponent(datePrefix) + '.json';
-            const putResponse = await fetch(dateUrl, {
+            await fetch(dateUrl, {
                 method: 'PUT',
                 body: JSON.stringify({ status: true }),
                 headers: { 'Content-Type': 'application/json' }
             });
         }
-        
+
         // Поиск свободного слота (count1, count2, ..., count100)
         let i = 1;
         let countcount = 0;
@@ -68,13 +66,13 @@ idsendbutton.addEventListener('click', async () => {
             const countkeys = await checkCountResponse.json();
             const countPrefix = 'count' + i;
             const checkcount = countPrefix.trim().toLowerCase();
-            if (!(checkcount in countkeys)) {
+            if (!countkeys || !(checkcount in countkeys)) {
                 countcount = i;
                 break;
             }
             i++;
         }
-        
+
         const countPrefix = 'count' + countcount;
 
         // Лимит исчерпан
@@ -83,14 +81,14 @@ idsendbutton.addEventListener('click', async () => {
             statusDiv.textContent = 'Вы исчерпали свой лимит на этот месяц ' + maxcount + ' штук.';
             sendbutton.disabled = false;
             const klvUrl = dbUrl + '/' + encodeURIComponent(number) + '/' + encodeURIComponent(datePrefix) + '/status.json';
-            const putResponse = await fetch(klvUrl, {
+            await fetch(klvUrl, {
                 method: 'PUT',
                 body: JSON.stringify(false),
                 headers: { 'Content-Type': 'application/json' }
             });
             return;
         }
-        
+
         // Подтверждение
         const confirmed = await showConfirm();
         if (!confirmed) {
@@ -111,7 +109,7 @@ idsendbutton.addEventListener('click', async () => {
             }),
             headers: { 'Content-Type': 'application/json' }
         });
-        
+
         if (putResponse.ok) {
             statusDiv.style.color = 'green';
             statusDiv.textContent = 'Сообщение успешно отправлено! Вы можете отправить ещё ' + (maxcount - countcount) + '.';
